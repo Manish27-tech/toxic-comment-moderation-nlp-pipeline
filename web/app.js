@@ -108,7 +108,7 @@ function renderDiagnostics(values) {
     .filter(([key]) => key in values)
     .map(([key, label]) => {
       const value = values[key];
-      const text = typeof value === "number" ? value.toFixed(3) : value;
+      const text = Number.isInteger(value) ? String(value) : Number(value).toFixed(3);
       return `<dt>${label}</dt><dd>${text}</dd>`;
     })
     .join("");
