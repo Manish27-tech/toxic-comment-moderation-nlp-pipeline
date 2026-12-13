@@ -1,0 +1,21 @@
+{
+  "text": {
+    "column": "text",
+    "word_tfidf": "1-2 grams, sublinear, max 6000",
+    "char_tfidf": "char_wb 3-5 grams, max 6000"
+  },
+  "stats": {
+    "features": [
+      "comment_length",
+      "word_count",
+      "caps_ratio",
+      "exclamation_count",
+      "second_person",
+      "url_count",
+      "emoji_count"
+    ],
+    "impute": "median",
+    "scale": "standard"
+  },
+  "feature_count": 8
+}
