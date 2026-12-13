@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comment / Watch</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◎</span> COMMENT <b>/</b> WATCH</div>
+      <div class="top-meta">
+        <span class="pill">moderation triage</span>
+        <span id="model-name" class="muted">loading…</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <p class="eyebrow">word + char TF-IDF · style signals · profanity cues</p>
+        <h1>Read the room<br /><em>before it burns.</em></h1>
+        <p class="lede">
+          Paste a comment from a thread. The watchdog weighs wording, character
+          patterns and tone, then returns a toxicity probability with the tokens
+          that moved the verdict — useful for triage, never a substitute for a
+          human moderator.
+        </p>
+        <div id="metrics" class="metrics"></div>
+        <div class="legend">
+          <span><i class="dot civil"></i>civil</span>
+          <span><i class="dot toxic"></i>toxic</span>
+          <span><i class="dot risk"></i>risk banding</span>
+        </div>
+      </section>
+
+      <section class="panel compose">
+        <div class="panel-head">
+          <h2>Comment intake</h2>
+          <span class="status"><i></i> listening</span>
+        </div>
+        <label class="sr-only" for="comment">Comment text</label>
+        <textarea id="comment" maxlength="2000" placeholder="Paste a comment from the thread..."></textarea>
+        <div class="compose-foot">
+          <span id="char-count" class="muted small">0 / 2000</span>
+          <button id="scan" class="primary" disabled>Check comment <span>→</span></button>
+        </div>
+        <div class="examples-head">
+          <span class="muted small">Reference comments</span>
+          <span class="muted small">click to load</span>
+        </div>
+        <div id="examples" class="examples"></div>
+        <div id="error" class="error hidden"></div>
+      </section>
+
+      <section id="result-panel" class="panel result hidden" aria-live="polite">
+        <div class="panel-head">
+          <h2>Assessment</h2>
+          <span id="verdict-pill" class="verdict-pill">—</span>
+        </div>
+        <div class="verdict">
+          <span id="verdict-label" class="verdict-label">—</span>
+          <div class="confidence">
+            <span class="muted small">confidence</span>
+            <strong id="confidence-value">—</strong>
+          </div>
+        </div>
+        <p id="verdict-copy" class="verdict-copy"></p>
+
+        <div class="bars">
+          <div class="bars-head"><span>Toxicity probability</span><span>0 → 1</span></div>
+          <div id="probability-bars"></div>
+          <p id="threshold-copy" class="muted small"></p>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h3>Token evidence</h3>
+            <div id="tokens" class="tokens"></div>
+          </div>
+          <div>
+            <h3>Signals</h3>
+            <dl id="diagnostics"></dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Comment / Watch</span>
+      <span>synthetic benchmark · human review always wins</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
