@@ -1,0 +1,17 @@
+[
+  {
+    "group": "lexical",
+    "importance": 0.223,
+    "share": 0.9538
+  },
+  {
+    "group": "style",
+    "importance": 0.0106,
+    "share": 0.0453
+  },
+  {
+    "group": "structure",
+    "importance": 0.0002,
+    "share": 0.0009
+  }
+]
