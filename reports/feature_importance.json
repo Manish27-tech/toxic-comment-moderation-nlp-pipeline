@@ -1,0 +1,42 @@
+[
+  {
+    "feature": "text",
+    "group": "lexical",
+    "importance": 0.223
+  },
+  {
+    "feature": "second_person",
+    "group": "style",
+    "importance": 0.0099
+  },
+  {
+    "feature": "caps_ratio",
+    "group": "style",
+    "importance": 0.0007
+  },
+  {
+    "feature": "emoji_count",
+    "group": "structure",
+    "importance": 0.0002
+  },
+  {
+    "feature": "comment_length",
+    "group": "structure",
+    "importance": -0.0004
+  },
+  {
+    "feature": "url_count",
+    "group": "structure",
+    "importance": -0.0019
+  },
+  {
+    "feature": "exclamation_count",
+    "group": "style",
+    "importance": -0.0022
+  },
+  {
+    "feature": "word_count",
+    "group": "structure",
+    "importance": -0.0032
+  }
+]
