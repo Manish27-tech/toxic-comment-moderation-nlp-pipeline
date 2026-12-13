@@ -1,0 +1,9 @@
+feature,group,importance
+text,lexical,0.223
+second_person,style,0.0099
+caps_ratio,style,0.0007
+emoji_count,structure,0.0002
+comment_length,structure,-0.0004
+url_count,structure,-0.0019
+exclamation_count,style,-0.0022
+word_count,structure,-0.0032
