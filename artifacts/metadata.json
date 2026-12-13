@@ -1,0 +1,206 @@
+{
+  "project": "toxic-comment-moderation-nlp-pipeline",
+  "task": "binary synthetic toxic-comment moderation",
+  "best_model": "logistic_regression",
+  "trained_at": "2026-12-13T13:15:22.828939+00:00",
+  "decision_threshold": 0.5,
+  "cv_folds": 3,
+  "random_state": 42,
+  "dataset": {
+    "train_rows": 3200,
+    "test_rows": 800,
+    "toxic_rate_train": 0.4156,
+    "toxic_rate_test": 0.4213,
+    "classes": [
+      {
+        "label": 0,
+        "name": "civil",
+        "train_rows": 1870,
+        "test_rows": 463
+      },
+      {
+        "label": 1,
+        "name": "toxic",
+        "train_rows": 1330,
+        "test_rows": 337
+      }
+    ],
+    "stat_features": [
+      "comment_length",
+      "word_count",
+      "caps_ratio",
+      "exclamation_count",
+      "second_person",
+      "url_count",
+      "emoji_count"
+    ],
+    "mean_length_train": 82.5,
+    "url_rate_train": 0.1487,
+    "mean_caps_ratio_train": 0.2103
+  },
+  "features": {
+    "text": {
+      "column": "text",
+      "word_tfidf": "1-2 grams, sublinear, max 6000",
+      "char_tfidf": "char_wb 3-5 grams, max 6000"
+    },
+    "stats": {
+      "features": [
+        "comment_length",
+        "word_count",
+        "caps_ratio",
+        "exclamation_count",
+        "second_person",
+        "url_count",
+        "emoji_count"
+      ],
+      "impute": "median",
+      "scale": "standard"
+    },
+    "feature_count": 8
+  },
+  "cv_scores": {
+    "logistic_regression": {
+      "accuracy": 0.9613,
+      "balanced_accuracy": 0.959,
+      "toxic_f1": 0.953,
+      "macro_f1": 0.96,
+      "roc_auc": 0.9615,
+      "pr_auc": 0.9425,
+      "pr_auc_std": 0.0019,
+      "fit_seconds": 1.34
+    },
+    "linear_svm": {
+      "accuracy": 0.9613,
+      "balanced_accuracy": 0.959,
+      "toxic_f1": 0.953,
+      "macro_f1": 0.96,
+      "roc_auc": 0.961,
+      "pr_auc": 0.9399,
+      "pr_auc_std": 0.0059,
+      "fit_seconds": 3.124
+    },
+    "sgd_log_loss": {
+      "accuracy": 0.9394,
+      "balanced_accuracy": 0.9387,
+      "toxic_f1": 0.9276,
+      "macro_f1": 0.9377,
+      "roc_auc": 0.9592,
+      "pr_auc": 0.9385,
+      "pr_auc_std": 0.0073,
+      "fit_seconds": 1.233
+    },
+    "multinomial_nb": {
+      "accuracy": 0.9613,
+      "balanced_accuracy": 0.959,
+      "toxic_f1": 0.953,
+      "macro_f1": 0.96,
+      "roc_auc": 0.9611,
+      "pr_auc": 0.9469,
+      "pr_auc_std": 0.0058,
+      "fit_seconds": 0.398
+    }
+  },
+  "metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.965,
+    "balanced_accuracy": 0.9625,
+    "precision": 0.9696,
+    "recall": 0.9466,
+    "f1": 0.958,
+    "macro_f1": 0.964,
+    "roc_auc": 0.9581,
+    "pr_auc": 0.9445,
+    "log_loss": 0.1665,
+    "false_positive_rate": 0.0216,
+    "false_negative_rate": 0.0534,
+    "alert_rate": 0.4113,
+    "confusion_matrix": [
+      [
+        453,
+        10
+      ],
+      [
+        18,
+        319
+      ]
+    ],
+    "per_class": [
+      {
+        "label": 0,
+        "name": "civil",
+        "precision": 0.9618,
+        "recall": 0.9784,
+        "f1": 0.97,
+        "support": 463
+      },
+      {
+        "label": 1,
+        "name": "toxic",
+        "precision": 0.9696,
+        "recall": 0.9466,
+        "f1": 0.958,
+        "support": 337
+      }
+    ]
+  },
+  "group_importance": [
+    {
+      "group": "lexical",
+      "importance": 0.223,
+      "share": 0.9538
+    },
+    {
+      "group": "style",
+      "importance": 0.0106,
+      "share": 0.0453
+    },
+    {
+      "group": "structure",
+      "importance": 0.0002,
+      "share": 0.0009
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "text",
+      "group": "lexical",
+      "importance": 0.223
+    },
+    {
+      "feature": "second_person",
+      "group": "style",
+      "importance": 0.0099
+    },
+    {
+      "feature": "caps_ratio",
+      "group": "style",
+      "importance": 0.0007
+    },
+    {
+      "feature": "emoji_count",
+      "group": "structure",
+      "importance": 0.0002
+    },
+    {
+      "feature": "comment_length",
+      "group": "structure",
+      "importance": -0.0004
+    },
+    {
+      "feature": "url_count",
+      "group": "structure",
+      "importance": -0.0019
+    },
+    {
+      "feature": "exclamation_count",
+      "group": "style",
+      "importance": -0.0022
+    },
+    {
+      "feature": "word_count",
+      "group": "structure",
+      "importance": -0.0032
+    }
+  ]
+}
